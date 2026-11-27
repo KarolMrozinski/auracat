@@ -42,6 +42,9 @@ private:
     std::unique_ptr<VulkanCurveGeometry> curveGeometry;
     std::unique_ptr<MarschnerShader> marschnerShader;
     std::unique_ptr<FurSimulation> furSimulation;
+    std::unique_ptr<WaterSimulation> waterSimulation;
+    std::unique_ptr<WaterOptics> waterOptics;
+    std::unique_ptr<WeatherController> weatherController;
 
     // Dynamic rendering objects
     vk::RenderPass renderPass;

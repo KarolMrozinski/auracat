@@ -8,6 +8,9 @@
 #include "VulkanCurveGeometry.h"
 #include "MarschnerShader.h"
 #include "physics/FurSimulation.h"
+#include "physics/WaterSimulation.h"
+#include "graphics/WaterOptics.h"
+#include "physics/WeatherController.h"
 
 namespace AuraCat {
 
@@ -76,6 +79,24 @@ bool VulkanRenderer::initialize(uint32_t width, uint32_t height) {
         // Initialize fur simulation system 
         furSimulation = std::make_unique<FurSimulation>(device);
         if (!furSimulation->initialize()) {
+            return false;
+        }
+
+        // Initialize water simulation system
+        waterSimulation = std::make_unique<WaterSimulation>(device);
+        if (!waterSimulation->initialize()) {
+            return false;
+        }
+
+        // Initialize water optics for ray tracing
+        waterOptics = std::make_unique<WaterOptics>(device);
+        if (!waterOptics->initialize()) {
+            return false;
+        }
+
+        // Initialize weather controller
+        weatherController = std::make_unique<WeatherController>(device);
+        if (!weatherController->initialize()) {
             return false;
         }
 
@@ -168,6 +189,16 @@ void VulkanRenderer::renderFrame() {
     // Update fur simulation
     if (furSimulation) {
         furSimulation->updateFur(0.016f); // 60fps deltaTime
+    }
+    
+    // Update water simulation
+    if (waterSimulation) {
+        waterSimulation->updateWater(0.016f);
+    }
+    
+    // Update weather effects
+    if (weatherController) {
+        weatherController->updateWeather(0.016f);
     }
 }
 

@@ -23,9 +23,9 @@ This document outlines the development plan for the AuraCat Engine, a next-gener
 - [ ] Verify clean build
 
 ## Phase 4: Water (FFT + SWE) and Global Weather Controller
-- [ ] Water Simulation (FFT + Shallow Water Equations)
-- [ ] Water Optics in RT
-- [ ] Global Weather Controller Implementation
+- [x] Water Simulation (FFT + Shallow Water Equations)
+- [x] Water Optics in RT
+- [x] Global Weather Controller Implementation
 - [ ] Verify clean build
 
 ## Phase 5: Emissive Mesh Lights & High-Voltage Physics Integration
