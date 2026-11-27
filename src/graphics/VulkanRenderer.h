@@ -12,6 +12,9 @@ class VulkanSwapchain;
 class VulkanAccelerationStructure;
 class RayTracingPipeline;
 class RestirGI;
+class VulkanCurveGeometry;
+class MarschnerShader;
+class FurSimulation;
 
 class VulkanRenderer {
 public:
@@ -36,6 +39,9 @@ private:
     std::unique_ptr<VulkanAccelerationStructure> accelerationStructures;
     std::unique_ptr<RayTracingPipeline> rayTracingPipeline;
     std::unique_ptr<RestirGI> restirGI;
+    std::unique_ptr<VulkanCurveGeometry> curveGeometry;
+    std::unique_ptr<MarschnerShader> marschnerShader;
+    std::unique_ptr<FurSimulation> furSimulation;
 
     // Dynamic rendering objects
     vk::RenderPass renderPass;

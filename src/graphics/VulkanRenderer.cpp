@@ -5,6 +5,9 @@
 #include "VulkanAccelerationStructure.h"
 #include "RayTracingPipeline.h"
 #include "RestirGIDebug.h"
+#include "VulkanCurveGeometry.h"
+#include "MarschnerShader.h"
+#include "physics/FurSimulation.h"
 
 namespace AuraCat {
 
@@ -42,6 +45,10 @@ bool VulkanRenderer::initialize(uint32_t width, uint32_t height) {
             return false;
         }
 
+        // Initialize curve geometry support
+        curveGeometry = std::make_unique<VulkanCurveGeometry>(device);
+        // For now, we don't create curves but we have the infrastructure
+
         // Initialize ray tracing pipeline
         std::vector<std::pair<std::string, vk::ShaderStageFlagBits>> shaderStages = {
             {"raygen.spv", vk::ShaderStageFlagBits::eRayGeneration},
@@ -57,6 +64,18 @@ bool VulkanRenderer::initialize(uint32_t width, uint32_t height) {
         // Initialize ReSTIR GI
         restirGI = std::make_unique<RestirGI>(device);
         if (!restirGI->initialize()) {
+            return false;
+        }
+
+        // Initialize Marschner shader for fur lighting
+        marschnerShader = std::make_unique<MarschnerShader>(device);
+        if (!marschnerShader->initialize()) {
+            return false;
+        }
+
+        // Initialize fur simulation system 
+        furSimulation = std::make_unique<FurSimulation>(device);
+        if (!furSimulation->initialize()) {
             return false;
         }
 
@@ -144,6 +163,11 @@ void VulkanRenderer::renderFrame() {
     if (restirGI) {
         restirGI->updateReservoirs();
         restirGI->applyDenoising();
+    }
+    
+    // Update fur simulation
+    if (furSimulation) {
+        furSimulation->updateFur(0.016f); // 60fps deltaTime
     }
 }
 

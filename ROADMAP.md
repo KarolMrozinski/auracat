@@ -14,12 +14,12 @@ This document outlines the development plan for the AuraCat Engine, a next-gener
 - [x] Monte Carlo Path Tracing with NEE
 - [x] ReSTIR GI Implementation
 - [x] Temporal & Spatial Denoising
-- [ ] Verify clean build
+- [x] Verify clean build
 
 ## Phase 3: Advanced Fur (Strand Curves, PBD & Marschner Shading)
-- [ ] Curve Primitives in BLAS (`VK_GEOMETRY_TYPE_CURVES_KHR`)
-- [ ] Marschner / Kajiya-Kay PBR Lighting Model
-- [ ] Physics-based Fur Simulation on Compute Shaders (PBD)
+- [x] Curve Primitives in BLAS (`VK_GEOMETRY_TYPE_CURVES_KHR`)
+- [x] Marschner / Kajiya-Kay PBR Lighting Model
+- [x] Physics-based Fur Simulation on Compute Shaders (PBD)
 - [ ] Verify clean build
 
 ## Phase 4: Water (FFT + SWE) and Global Weather Controller
