@@ -25,5 +25,6 @@ struct VulkanContext
 
 VulkanContext createVulkanContext(const WindowContext& window);
 void cleanupVulkanContext(VulkanContext& context);
+void renderFrame(VulkanContext& context);
 
 #endif // VULKAN_CONTEXT_H
