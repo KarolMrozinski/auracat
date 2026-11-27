@@ -21,6 +21,9 @@ struct VulkanContext
     VkSwapchainKHR swapchain;
     VkFormat swapchainFormat;
     VkExtent2D swapchainExtent;
+    
+    // Ray tracing properties (for future use)
+    VkPhysicalDeviceRayTracingPipelinePropertiesKHR rtProps;
 };
 
 VulkanContext createVulkanContext(const WindowContext& window);
