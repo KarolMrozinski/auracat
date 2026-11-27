@@ -7,13 +7,13 @@ This document outlines the development plan for the AuraCat Engine, a next-gener
 - [x] Enable Dynamic Rendering (`VK_KHR_dynamic_rendering`)
 - [x] Implement Bindless Architecture (`VK_EXT_descriptor_indexing`)
 - [x] Integrate Mesh Shaders (`VK_EXT_mesh_shader`)
-- [ ] Verify clean build with no MSVC warnings or Vulkan validation errors
+- [x] Verify clean build with no MSVC warnings or Vulkan validation errors
 
 ## Phase 2: Path Tracing Pipelines & ReSTIR GI Infrastructure
-- [ ] Acceleration Structures (TLAS/BLAS)
-- [ ] Monte Carlo Path Tracing with NEE
-- [ ] ReSTIR GI Implementation
-- [ ] Temporal & Spatial Denoising
+- [x] Acceleration Structures (TLAS/BLAS)
+- [x] Monte Carlo Path Tracing with NEE
+- [x] ReSTIR GI Implementation
+- [x] Temporal & Spatial Denoising
 - [ ] Verify clean build
 
 ## Phase 3: Advanced Fur (Strand Curves, PBD & Marschner Shading)

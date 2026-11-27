@@ -5,7 +5,7 @@
 **Next-Gen Assetless Exploration Engine • Native C++23 & Vulkan 1.3 KHR Ray Tracing**
 
 [![C++23 Standard](https://img.shields.io/badge/Language-C%2B%2B23-00599C.svg?style=for-the-badge&logo=cplusplus)](https://en.cppreference.com/w/cpp/compiler_support)
-[![Vulkan 1.3](https://img.shields.io/badge/Vulkan-1.3%20RT%20KHR-EC1C24.svg?style=for-the-badge&logo=vulkan)](https://www.vulkan.org/)
+[![Vulkan 1.4](https://img.shields.io/badge/Vulkan-1.3%20RT%20KHR-EC1C24.svg?style=for-the-badge&logo=vulkan)](https://www.vulkan.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20Native-0078D6.svg?style=for-the-badge&logo=windows)](https://microsoft.com)
 

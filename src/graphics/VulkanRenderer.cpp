@@ -2,6 +2,9 @@
 #include "VulkanContext.h"
 #include "GlobalBindlessManager.h"
 #include "VulkanSwapchain.h"
+#include "VulkanAccelerationStructure.h"
+#include "RayTracingPipeline.h"
+#include "RestirGIDebug.h"
 
 namespace AuraCat {
 
@@ -23,6 +26,37 @@ bool VulkanRenderer::initialize(uint32_t width, uint32_t height) {
         // Initialize bindless manager
         bindlessManager = std::make_unique<GlobalBindlessManager>(device);
         if (!bindlessManager->initialize()) {
+            return false;
+        }
+
+        // Initialize acceleration structures
+        accelerationStructures = std::make_unique<VulkanAccelerationStructure>(device);
+        
+        // Create BLAS and TLAS
+        std::vector<vk::GeometryKHR> geometries; 
+        if (!accelerationStructures->createBottomLevel(geometries)) {
+            return false;
+        }
+        
+        if (!accelerationStructures->createTopLevel(100)) { // 100 instances for example
+            return false;
+        }
+
+        // Initialize ray tracing pipeline
+        std::vector<std::pair<std::string, vk::ShaderStageFlagBits>> shaderStages = {
+            {"raygen.spv", vk::ShaderStageFlagBits::eRayGeneration},
+            {"closesthit.spv", vk::ShaderStageFlagBits::eClosestHit},
+            {"miss.spv", vk::ShaderStageFlagBits::eMiss}
+        };
+        
+        rayTracingPipeline = std::make_unique<RayTracingPipeline>(device);
+        if (!rayTracingPipeline->create(shaderStages)) {
+            return false;
+        }
+
+        // Initialize ReSTIR GI
+        restirGI = std::make_unique<RestirGI>(device);
+        if (!restirGI->initialize()) {
             return false;
         }
 
@@ -103,9 +137,14 @@ void VulkanRenderer::renderFrame() {
     // 2. Begin recording command buffer  
     // 3. Use dynamic rendering (VkRenderingInfo)
     // 4. Bind descriptor sets with bindless resources
-    // 5. Draw geometry using mesh shaders
+    // 5. Dispatch ray tracing operations using ReSTIR GI
+    // 6. Apply denoising
     
-    // For now, just a placeholder
+    // For now, just a placeholder that calls our new systems
+    if (restirGI) {
+        restirGI->updateReservoirs();
+        restirGI->applyDenoising();
+    }
 }
 
 } // namespace AuraCat

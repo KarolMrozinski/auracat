@@ -9,6 +9,9 @@ class VulkanContext;
 class VulkanDevice;
 class GlobalBindlessManager;
 class VulkanSwapchain;
+class VulkanAccelerationStructure;
+class RayTracingPipeline;
+class RestirGI;
 
 class VulkanRenderer {
 public:
@@ -30,6 +33,9 @@ private:
     
     std::unique_ptr<GlobalBindlessManager> bindlessManager;
     std::unique_ptr<VulkanSwapchain> swapchain;
+    std::unique_ptr<VulkanAccelerationStructure> accelerationStructures;
+    std::unique_ptr<RayTracingPipeline> rayTracingPipeline;
+    std::unique_ptr<RestirGI> restirGI;
 
     // Dynamic rendering objects
     vk::RenderPass renderPass;
