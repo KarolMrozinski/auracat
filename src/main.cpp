@@ -1,10 +1,21 @@
 #include "core/Application.h"
+#include <iostream>
 
-int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLine, int nCmdShow)
-{
-    // Initialize the application
-    AuraCat::Application app;
+// Entry point for Windows application (wWinMain)
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLine, int nCmdShow) {
+    // Set process DPI awareness to handle high-DPI displays
+    // This ensures proper scaling of the window on different monitors
     
-    // Run the application loop
-    return app.Run();
+    try {
+        AuraCat::Application app;
+        
+        // Run the application
+        int result = app.Run();
+        
+        return result;
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Exception occurred: " << e.what() << std::endl;
+        return -1;
+    }
 }

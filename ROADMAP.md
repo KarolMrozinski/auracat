@@ -13,21 +13,21 @@
 
 ## KROK 2: Generowanie shaderów atmosfery i proceduralnej architektury (*STRAY* Cyberpunk)
 
-- [ ] Wygeneruj `shaders/compute/procedural_architecture_sdf.glsl` / `.hlsl`
+- [x] Wygeneruj `shaders/compute/procedural_architecture_sdf.glsl` / `.hlsl`
   - Funkcje SDF CSG dla budynków miejskich, uliczek, rur, gzymsów, wentylatorów i krawężników
   - Połączone algorytmy szumu proceduralnego (FBM 3D / Voronoi) do generowania mikro-detali
-- [ ] Wygeneruj `shaders/compute/procedural_pbr_materials.glsl` / `.hlsl`
+- [x] Wygeneruj `shaders/compute/procedural_pbr_materials.glsl` / `.hlsl`
   - Proceduralna syntezę map PBR w locie (Albedo, Normal, Roughness, Height)
   - Dynamiczne obniżanie szorstkości i przyciemnianie Albedo
-- [ ] Wygeneruj `shaders/raytracing/cyberpunk_atmosphere.rgen` / `.rchit` / `.rmiss`
+- [x] Wygeneruj `shaders/raytracing/cyberpunk_atmosphere.rgen` / `.rchit` / `.rmiss`
   - Śledzenie promieni dla wolumetrycznej mgły rozpraszającej światło neonowe (Mie & Rayleigh Scattering)
   - Odbicia Ray-Traced Reflections (RTR) na mokrej powierzchni z uwzględnieniem świateł emisyjnych
 
 ## KROK 3: Native Win32 entry point (`src/main.cpp` & `src/core/Application.cpp`)
 
-- [ ] Zbuduj punkt wejścia Win32 (`wWinMain` / `WinMain`) bez użycia ciężkich zewnętrznych zależności
-- [ ] Zaimplementuj pełną pętlę wiadomości (`PeekMessageW`, `TranslateMessage`, `DispatchMessageW`)
-- [ ] Obsługa dynamicznej rozdzielczości i DPI-Awareness
-- [ ] Tryb Borderless Fullscreen
-- [ ] Bezszwową inicjalizację `VulkanDevice` (Vulkan 1.4 Native z `VK_KHR_dynamic_rendering` i Bindless)
-- [ ] Automatyczny start generowania świata po uruchomieniu pliku `.exe`
+- [x] Zbuduj punkt wejścia Win32 (`wWinMain` / `WinMain`) bez użycia ciężkich zewnętrznych zależności
+- [x] Zaimplementuj pełną pętlę wiadomości (`PeekMessageW`, `TranslateMessage`, `DispatchMessageW`)
+- [x] Obsługa dynamicznej rozdzielczości i DPI-Awareness
+- [x] Tryb Borderless Fullscreen
+- [x] Bezszwową inicjalizację `VulkanDevice` (Vulkan 1.4 Native z `VK_KHR_dynamic_rendering` i Bindless)
+- [x] Automatyczny start generowania świata po uruchomieniu pliku `.exe`

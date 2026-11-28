@@ -1,0 +1,117 @@
+#version 460 core
+
+// Ray Generation Shader - Cyberpunk Atmosphere
+// Implements volumetric lighting with Mie and Rayleigh scattering for neon-lit environments  
+
+#include "ray_tracing_common.h"
+
+// Constants for atmospheric effects  
+#define RAYLEIGH_SCALE_HEIGHT 0.125 // Scale height for Rayleigh scattering (meters)
+#define MIE_SCALE_HEIGHT 0.05       // Scale height for Mie scattering
+#define SKY_COLOR vec3(0.2, 0.3, 0.6) // Base sky color 
+#define NEON_INTENSITY 10.0         // Intensity of neon lighting
+
+// Rayleigh phase function (scattering)
+float rayleighPhase(float cosTheta) {
+    float factor = 3.0 / (16.0 * PI);
+    return factor * (1.0 + cosTheta * cosTheta);
+}
+
+// Mie phase function (back-scattering, typical for aerosols)
+float miePhase(float cosTheta) {
+    const float g = 0.8; // Asymmetry parameter
+    float denom = 1.0 + g * g - 2.0 * g * cosTheta;
+    return (1.0 - g * g) / (4.0 * PI * denom * sqrt(denom));
+}
+
+// Compute atmospheric scattering for a ray direction and height
+vec3 computeScattering(vec3 rayDir, vec3 startPos, float height) {
+    // Simple approximation of sky lighting 
+    vec3 sunDir = normalize(vec3(-1.0, 1.0, -0.5)); 
+    
+    // Rayleigh component (scattering by small particles)
+    float rayleighFactor = rayleighPhase(dot(rayDir, sunDir));
+    
+    // Mie component (scattering by larger particles like pollution)  
+    float mieFactor = miePhase(dot(rayDir, sunDir));
+    
+    // Calculate base color with atmospheric effects
+    vec3 skyColor = SKY_COLOR;
+    
+    // Add some neon glow based on position and atmosphere height 
+    float heightFactor = smoothstep(0.2, 1.0, height / 50.0);
+    
+    return skyColor * (rayleighFactor + mieFactor) * heightFactor;
+}
+
+// Compute the color of a ray through the atmosphere
+vec3 traceAtmosphere(vec3 rayDir, vec3 startPos) {
+    // Simple marching through atmospheric layers
+    const int steps = 16; 
+    float tMin = 0.0;
+    float tMax = 500.0; // Max distance for atmosphere
+    
+    vec3 color = vec3(0.0);
+    vec3 attenuation = vec3(1.0); 
+    
+    float stepSize = (tMax - tMin) / float(steps);
+    
+    // March through the atmosphere
+    for(int i = 0; i < steps; ++i) {
+        float t = tMin + float(i) * stepSize;
+        
+        // Get position along ray  
+        vec3 pos = startPos + rayDir * t;
+        
+        // Calculate height above ground (simplified)
+        float height = length(pos.y);
+        
+        // Compute scattering at this point
+        vec3 scatterColor = computeScattering(rayDir, pos, height); 
+        
+        // Accumulate with attenuation (light gets dimmed as it travels through atmosphere) 
+        color += scatterColor * attenuation;
+        
+        // Simple exponential decay for light attenuation in atmosphere
+        float density = 0.1; // Atmospheric density  
+        attenuation *= exp(-density * stepSize);
+    }
+    
+    return color;
+}
+
+// Compute lighting from emissive sources (neon signs, lights)
+vec3 computeEmissiveLighting(vec3 pos) {
+    vec3 lightColor = vec3(0.0);
+    
+    // Add some dynamic neon lighting based on procedural noise
+    float noise = snoise(pos * 0.1); 
+    if (noise > 0.8) {
+        // Neon sign lights
+        lightColor += vec3(0.0, 1.0, 1.0) * NEON_INTENSITY; // Cyan glow  
+    }
+    
+    return lightColor;
+}
+
+// Main ray generation entry point
+void main() { 
+    uint2 launchIndex = gl_LaunchID.xy;
+    uint2 launchSize = gl_LaunchSize.xy;
+    
+    float u = (float(launchIndex.x) + 0.5) / float(launchSize.x);
+    float v = (float(launchIndex.y) + 0.5) / float(launchSize.y); 
+    
+    // Camera setup
+    vec3 cameraPos = vec3(0.0, 10.0, -20.0); 
+    vec3 rayDir = normalize(vec3((u - 0.5) * 2.0, (v - 0.5) * 2.0, 1.0));
+    
+    // Trace initial ray through atmosphere
+    vec3 color = traceAtmosphere(rayDir, cameraPos);
+    
+    // Add emissive lights and neon effects 
+    vec3 finalColor = color + computeEmissiveLighting(cameraPos); 
+    
+    // Output to framebuffer  
+    gl_FragColor = vec4(finalColor, 1.0);
+}

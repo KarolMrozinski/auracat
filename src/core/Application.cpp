@@ -1,6 +1,7 @@
 #include "Application.h"
 #include <windows.h>
 #include <iostream>
+#include <vector>
 
 namespace AuraCat {
     
@@ -27,6 +28,98 @@ Application::Application() : hInstance(GetModuleHandle(NULL)), hwnd(nullptr), is
 }
 
 Application::~Application() = default;
+
+bool Application::InitializeVulkan() {
+    // Create Vulkan instance
+    VkApplicationInfo appInfo{};
+    appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+    appInfo.pApplicationName = "AuraCat Engine";
+    appInfo.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
+    appInfo.pEngineName = "AuraCat Engine";
+    appInfo.engineVersion = VK_MAKE_VERSION(1, 0, 0);
+    appInfo.apiVersion = VK_API_VERSION_1_4;
+
+    // Extensions required for Windows
+    std::vector<const char*> instanceExtensions = {
+        VK_KHR_SURFACE_EXTENSION_NAME,
+        VK_KHR_WIN32_SURFACE_EXTENSION_NAME
+    };
+
+    VkInstanceCreateInfo createInfo{};
+    createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+    createInfo.pApplicationInfo = &appInfo;
+    createInfo.enabledExtensionCount = static_cast<uint32_t>(instanceExtensions.size());
+    createInfo.ppEnabledExtensionNames = instanceExtensions.data();
+
+    VkResult result = vkCreateInstance(&createInfo, nullptr, &instance);
+    if (result != VK_SUCCESS) {
+        std::cerr << "Failed to create Vulkan instance" << std::endl;
+        return false;
+    }
+
+    // Select physical device
+    uint32_t deviceCount = 0;
+    vkEnumeratePhysicalDevices(instance, &deviceCount, nullptr);
+    if (deviceCount == 0) {
+        std::cerr << "No Vulkan-compatible GPUs found" << std::endl;
+        return false;
+    }
+
+    std::vector<VkPhysicalDevice> devices(deviceCount);
+    vkEnumeratePhysicalDevices(instance, &deviceCount, devices.data());
+
+    // Prefer discrete GPU
+    for (const auto& device : devices) {
+        VkPhysicalDeviceProperties properties{};
+        vkGetPhysicalDeviceProperties(device, &properties);
+        if (properties.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
+            physicalDevice = device;
+            break;
+        }
+    }
+
+    if (!physicalDevice) {
+        // Fallback to first available device
+        physicalDevice = devices[0];
+    }
+
+    // Create logical device with required extensions
+    VkPhysicalDeviceFeatures features{};
+    features.geometryShader = VK_TRUE;
+    features.tessellationShader = VK_TRUE;
+    
+    std::vector<const char*> deviceExtensions = {
+        VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME,
+        VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME,
+        VK_KHR_SWAPCHAIN_EXTENSION_NAME
+    };
+
+    VkDeviceCreateInfo deviceInfo{};
+    deviceInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
+    deviceInfo.pEnabledFeatures = &features;
+    deviceInfo.enabledExtensionCount = static_cast<uint32_t>(deviceExtensions.size());
+    deviceInfo.ppEnabledExtensionNames = deviceExtensions.data();
+
+    result = vkCreateDevice(physicalDevice, &deviceInfo, nullptr, &device);
+    if (result != VK_SUCCESS) {
+        std::cerr << "Failed to create Vulkan device" << std::endl;
+        return false;
+    }
+
+    // Create surface for window
+    VkWin32SurfaceCreateInfoKHR surfaceCreateInfo{};
+    surfaceCreateInfo.sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR;
+    surfaceCreateInfo.hinstance = hInstance;
+    surfaceCreateInfo.hwnd = hwnd;
+
+    result = vkCreateWin32SurfaceKHR(instance, &surfaceCreateInfo, nullptr, &surface);
+    if (result != VK_SUCCESS) {
+        std::cerr << "Failed to create Win32 surface" << std::endl;
+        return false;
+    }
+
+    return true;
+}
 
 bool Application::InitializeWindow() {
     WNDCLASSEXW wcex{};
@@ -77,6 +170,11 @@ int Application::Run() {
     // Initialize the application
     if (!InitializeWindow()) {
         std::cerr << "Failed to initialize window" << std::endl;
+        return -1;
+    }
+    
+    if (!InitializeVulkan()) {
+        std::cerr << "Failed to initialize Vulkan" << std::endl;
         return -1;
     }
     
