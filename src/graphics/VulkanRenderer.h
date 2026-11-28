@@ -45,6 +45,8 @@ private:
     std::unique_ptr<WaterSimulation> waterSimulation;
     std::unique_ptr<WaterOptics> waterOptics;
     std::unique_ptr<WeatherController> weatherController;
+    std::unique_ptr<EmissiveLightSystem> emissiveLightSystem;
+    std::unique_ptr<LightningInteraction> lightningInteraction;
 
     // Dynamic rendering objects
     vk::RenderPass renderPass;

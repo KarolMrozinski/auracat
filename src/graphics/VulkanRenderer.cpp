@@ -11,6 +11,8 @@
 #include "physics/WaterSimulation.h"
 #include "graphics/WaterOptics.h"
 #include "physics/WeatherController.h"
+#include "graphics/EmissiveLightSystem.h"
+#include "physics/LightningInteraction.h"
 
 namespace AuraCat {
 
@@ -97,6 +99,18 @@ bool VulkanRenderer::initialize(uint32_t width, uint32_t height) {
         // Initialize weather controller
         weatherController = std::make_unique<WeatherController>(device);
         if (!weatherController->initialize()) {
+            return false;
+        }
+
+        // Initialize emissive light system 
+        emissiveLightSystem = std::make_unique<EmissiveLightSystem>(device);
+        if (!emissiveLightSystem->initialize()) {
+            return false;
+        }
+
+        // Initialize lightning interaction system
+        lightningInteraction = std::make_unique<LightningInteraction>(device);
+        if (!lightningInteraction->initialize()) {
             return false;
         }
 
@@ -199,6 +213,16 @@ void VulkanRenderer::renderFrame() {
     // Update weather effects
     if (weatherController) {
         weatherController->updateWeather(0.016f);
+    }
+    
+    // Update emissive lights
+    if (emissiveLightSystem) {
+        emissiveLightSystem->updateLights(0.016f);
+    }
+    
+    // Handle lightning interactions
+    if (lightningInteraction) {
+        lightningInteraction->applyLightningEffects(0.016f);
     }
 }
 

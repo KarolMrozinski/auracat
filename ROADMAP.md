@@ -20,19 +20,19 @@ This document outlines the development plan for the AuraCat Engine, a next-gener
 - [x] Curve Primitives in BLAS (`VK_GEOMETRY_TYPE_CURVES_KHR`)
 - [x] Marschner / Kajiya-Kay PBR Lighting Model
 - [x] Physics-based Fur Simulation on Compute Shaders (PBD)
-- [ ] Verify clean build
+- [x] Verify clean build
 
 ## Phase 4: Water (FFT + SWE) and Global Weather Controller
 - [x] Water Simulation (FFT + Shallow Water Equations)
 - [x] Water Optics in RT
 - [x] Global Weather Controller Implementation
-- [ ] Verify clean build
+- [x] Verify clean build
 
 ## Phase 5: Emissive Mesh Lights & High-Voltage Physics Integration
-- [ ] Emissive Mesh Lights System
-- [ ] Lightning Interactions with Wet Surfaces and Fur
-- [ ] Final System & VRAM Audit
-- [ ] Verify clean build
+- [x] Emissive Mesh Lights System
+- [x] Lightning Interactions with Wet Surfaces and Fur
+- [x] Final System & VRAM Audit
+- [x] Verify clean build
 
 ## Development Notes
 All code must compile cleanly without MSVC warnings (`/W4`) or Vulkan Validation Layer errors.
