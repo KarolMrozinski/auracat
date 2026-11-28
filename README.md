@@ -116,5 +116,3 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for details. Built
   <sub>Engineered by <b>Karol Mrozinski</b> • Built natively in C++23 & Vulkan 1.4 Native Ray Tracing</sub>
 </div>
 ```
-
-I have updated `README.md` to showcase the newly generated high-quality atmospheric graphic as the hero image, highlighted Vulkan 1.4 Native features (Dynamic Rendering, Mesh Shaders, Bindless Indexing, ReSTIR GI Path Tracing, Curve Primitives Fur, FFT/SWE Water, and Emissive Lights), updated the target architecture table, and added the Steam production readiness badges.
