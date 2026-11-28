@@ -9,7 +9,7 @@
   - `src/physics/` (Fur Simulation, Water FFT/SWE, Weather Controller, Lightning Physics)
   - `src/procedural/` (SDF Generator, Dual Contouring, Infinite Chunk Manager)
   - `src/game/` (Procedural Quadruped IK, Camera Controller)
-- [ ] Zaktualizuj główny `CMakeLists.txt`, linkując wyłącznie z plikami w `src/` oraz bibliotekami systemu Windows
+- [x] Zaktualizuj główny `CMakeLists.txt`, linkując wyłącznie z plikami w `src/` oraz bibliotekami systemu Windows
 
 ## KROK 2: Generowanie shaderów atmosfery i proceduralnej architektury (*STRAY* Cyberpunk)
 

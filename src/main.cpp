@@ -1,18 +1,10 @@
 #include "core/Application.h"
-#include <iostream>
 
-int main() {
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLine, int nCmdShow)
+{
+    // Initialize the application
     AuraCat::Application app;
     
-    if (!app.initialize()) {
-        std::cerr << "Failed to initialize application" << std::endl;
-        return -1;
-    }
-    
-    std::cout << "AuraCat Engine initialized successfully!" << std::endl;
-    
-    // Run the application
-    app.run();
-    
-    return 0;
+    // Run the application loop
+    return app.Run();
 }
