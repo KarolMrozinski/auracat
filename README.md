@@ -114,6 +114,6 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for details. Built
 
 <div align="center">
   <sub>Engineered by <b>Karol Mrozinski</b> 
-  Tracing</sub>
+</sub>
 </div>
 
