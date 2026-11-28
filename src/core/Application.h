@@ -1,26 +1,28 @@
 #pragma once
 
-#include <vulkan/vulkan.hpp>
+#include <windows.h>
 
 namespace AuraCat {
+    class Application {
+    private:
+        HINSTANCE hInstance;
+        HWND hwnd;
+        bool isRunning;
 
-class VulkanContext;
-class VulkanRenderer;
+        // Window procedure callback
+        static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-class Application {
-public:
-    Application();
-    ~Application();
+    public:
+        Application();
+        ~Application();
 
-    // Initialize the application
-    bool initialize();
-
-    // Run the main loop
-    void run();
-
-private:
-    std::unique_ptr<VulkanContext> context;
-    std::unique_ptr<VulkanRenderer> renderer;
-};
-
-} // namespace AuraCat
+        int Run();
+        bool InitializeWindow();
+        void ProcessMessages();
+        void Update();
+        void Render();
+        
+        // Getters
+        HWND GetHWND() const { return hwnd; }
+    };
+}
