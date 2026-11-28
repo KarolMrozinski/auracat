@@ -22,7 +22,12 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${Vulkan_INCLUDE_DIRS}
 )
 
-target_link_libraries(${PROJECT_NAME} ${Vulkan_LIBRARIES})
+target_link_libraries(${PROJECT_NAME} 
+    ${Vulkan_LIBRARIES}
+    user32
+    gdi32
+    shell32
+)
 
 # Enable warnings and debug symbols
 target_compile_options(${PROJECT_NAME} PRIVATE 

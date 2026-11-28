@@ -113,6 +113,7 @@ Distributed under the **MIT License**. See [LICENSE](LICENSE) for details. Built
 ---
 
 <div align="center">
-  <sub>Engineered by <b>Karol Mrozinski</b> • Built natively in C++23 & Vulkan 1.4 Native Ray Tracing</sub>
+  <sub>Engineered by <b>Karol Mrozinski</b> 
+  Tracing</sub>
 </div>
-```
+
