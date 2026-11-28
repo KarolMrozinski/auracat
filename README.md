@@ -17,7 +17,7 @@
 
 ---
 
-<Image src="image_agent_tag_6572792269998821654" alt="Atmospheric cyberpunk alley render with wet street reflections" caption="Target Vulkan 1.3 Real-Time Path-Traced Atmosphere" />
+<Image src="auracat_game.jpg" alt="Atmospheric cyberpunk alley render with wet street reflections" caption="Target Vulkan 1.3 Real-Time Path-Traced Atmosphere" />
 
 ---
 
