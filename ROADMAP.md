@@ -1,38 +1,33 @@
-# AuraCat Engine Development Roadmap
+# AuraCat Engine - Roadmap
 
-This document outlines the development plan for the AuraCat Engine, a next-generation graphics engine built on Vulkan 1.4 with advanced features.
+## KROK 1: Porządkowanie repozytorium i usunięcie duplikatów
 
-## Phase 1: Core Engine Update (Vulkan 1.4 Native, Bindless & Mesh Shaders)
-- [x] Upgrade API to Vulkan 1.4
-- [x] Enable Dynamic Rendering (`VK_KHR_dynamic_rendering`)
-- [x] Implement Bindless Architecture (`VK_EXT_descriptor_indexing`)
-- [x] Integrate Mesh Shaders (`VK_EXT_mesh_shader`)
-- [x] Verify clean build with no MSVC warnings or Vulkan validation errors
+- [x] Usuń przestarzały katalog `auracat/auracat/src/`
+- [x] Przenieś wszystkie moduły produkcyjne do głównego katalogu `src/`:
+  - `src/core/` (Win32, Vulkan 1.4 Instance, Dynamic Rendering, Window Loop)
+  - `src/graphics/` (Bindless, Path Tracing, ReSTIR GI, RayTracing Pipeline, Acceleration Structures, Emissive Lights)
+  - `src/physics/` (Fur Simulation, Water FFT/SWE, Weather Controller, Lightning Physics)
+  - `src/procedural/` (SDF Generator, Dual Contouring, Infinite Chunk Manager)
+  - `src/game/` (Procedural Quadruped IK, Camera Controller)
+- [ ] Zaktualizuj główny `CMakeLists.txt`, linkując wyłącznie z plikami w `src/` oraz bibliotekami systemu Windows
 
-## Phase 2: Path Tracing Pipelines & ReSTIR GI Infrastructure
-- [x] Acceleration Structures (TLAS/BLAS)
-- [x] Monte Carlo Path Tracing with NEE
-- [x] ReSTIR GI Implementation
-- [x] Temporal & Spatial Denoising
-- [x] Verify clean build
+## KROK 2: Generowanie shaderów atmosfery i proceduralnej architektury (*STRAY* Cyberpunk)
 
-## Phase 3: Advanced Fur (Strand Curves, PBD & Marschner Shading)
-- [x] Curve Primitives in BLAS (`VK_GEOMETRY_TYPE_CURVES_KHR`)
-- [x] Marschner / Kajiya-Kay PBR Lighting Model
-- [x] Physics-based Fur Simulation on Compute Shaders (PBD)
-- [x] Verify clean build
+- [ ] Wygeneruj `shaders/compute/procedural_architecture_sdf.glsl` / `.hlsl`
+  - Funkcje SDF CSG dla budynków miejskich, uliczek, rur, gzymsów, wentylatorów i krawężników
+  - Połączone algorytmy szumu proceduralnego (FBM 3D / Voronoi) do generowania mikro-detali
+- [ ] Wygeneruj `shaders/compute/procedural_pbr_materials.glsl` / `.hlsl`
+  - Proceduralna syntezę map PBR w locie (Albedo, Normal, Roughness, Height)
+  - Dynamiczne obniżanie szorstkości i przyciemnianie Albedo
+- [ ] Wygeneruj `shaders/raytracing/cyberpunk_atmosphere.rgen` / `.rchit` / `.rmiss`
+  - Śledzenie promieni dla wolumetrycznej mgły rozpraszającej światło neonowe (Mie & Rayleigh Scattering)
+  - Odbicia Ray-Traced Reflections (RTR) na mokrej powierzchni z uwzględnieniem świateł emisyjnych
 
-## Phase 4: Water (FFT + SWE) and Global Weather Controller
-- [x] Water Simulation (FFT + Shallow Water Equations)
-- [x] Water Optics in RT
-- [x] Global Weather Controller Implementation
-- [x] Verify clean build
+## KROK 3: Native Win32 entry point (`src/main.cpp` & `src/core/Application.cpp`)
 
-## Phase 5: Emissive Mesh Lights & High-Voltage Physics Integration
-- [x] Emissive Mesh Lights System
-- [x] Lightning Interactions with Wet Surfaces and Fur
-- [x] Final System & VRAM Audit
-- [x] Verify clean build
-
-## Development Notes
-All code must compile cleanly without MSVC warnings (`/W4`) or Vulkan Validation Layer errors.
+- [ ] Zbuduj punkt wejścia Win32 (`wWinMain` / `WinMain`) bez użycia ciężkich zewnętrznych zależności
+- [ ] Zaimplementuj pełną pętlę wiadomości (`PeekMessageW`, `TranslateMessage`, `DispatchMessageW`)
+- [ ] Obsługa dynamicznej rozdzielczości i DPI-Awareness
+- [ ] Tryb Borderless Fullscreen
+- [ ] Bezszwową inicjalizację `VulkanDevice` (Vulkan 1.4 Native z `VK_KHR_dynamic_rendering` i Bindless)
+- [ ] Automatyczny start generowania świata po uruchomieniu pliku `.exe`
